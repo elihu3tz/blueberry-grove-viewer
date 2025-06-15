@@ -1,139 +1,87 @@
-קיבלת!
-הנה README.md מסודר לדוגמה לספריית **Greenhouse Components**
-כולל דוקומנטציה קצרה לשימוש, הסבר על כל רכיב, קטעי קוד וקרדיט למבנה שכתבת.
+# 🍇 Blueberry Greenhouse Viewer
+
+An interactive 3D visualization tool for designing and exploring a modular blueberry greenhouse. This project combines agricultural data with rich 3D rendering to simulate real-world planting layouts and sensor data using modern web technologies.
 
 ---
 
-````markdown
-# 🏡 Greenhouse Components Library
+## 🚀 Features
 
-ספריית רכיבים תלת־ממדיים ל־React + TypeScript + @react-three/fiber  
-הדמיית חממה מודולרית – עם אריחי קרקע, מרצפות, עציצים, שיחים, טפטפות, שבילים וכל מה שחממה צריכה!
+- 📊 CSV-based layout parsing (supports 10×20 greenhouse grid)
+- 🫐 Dynamic rendering of Blueberry plants (Titan / Biloxi)
+- 🪴 Modular 3D components: pots, plants, drippers, tiles
+- 🌿 Soil and gravel tiles for realistic ground segmentation
+- 🧠 Hover/click interactions to reveal sensor data
+- 💡 Ambient + directional lighting and shadow mapping
+- 📁 Upload/replace CSV functionality
+- 📸 Export to PNG (planned)
+- 🌐 Fully implemented with React + Three.js (@react-three/fiber)
 
 ---
 
-## 🚀 התקנה
+## 🧱 Folder Structure
+
+```
+src/
+├── components/
+│   ├── BlueberryPlant.tsx
+│   ├── PlantPot.tsx
+│   ├── GroundTile.tsx
+│   ├── PathTile.tsx
+│   ├── SensorLabel.tsx
+│   ├── PlantLabel.tsx
+│   ├── GridOverlay.tsx
+│   ├── GreenhouseDoor.tsx
+│   └── IrrigationControl.tsx
+├── BlueberryGrid.tsx
+├── BlueberryGridFromCSV.tsx
+├── GreenhouseScene.tsx
+├── BlueberryDemo.tsx
+├── index.ts
+└── greenhouse_viewer_styles.css
+```
+
+---
+
+## 📦 Assets
+
+- `Blueberry_Grid_10x20.csv` – Sample grid with `shrub_pot_drip`, `tile_soil`, `tile_gravel`
+- `blueberry_viewer_assets.zip` – Sprite images and textures
+
+---
+
+## 🛠️ Tech Stack
+
+- React + TypeScript
+- @react-three/fiber
+- Drei helpers
+- Vite build tool
+- Lovable / GitHub integration
+
+---
+
+## 🧪 To Run Locally
 
 ```bash
-npm install three @react-three/fiber @react-three/drei
-````
-
----
-
-## 📦 מבנה רכיבים
-
-כל רכיב מיוצג בקובץ TypeScript עצמאי תחת `components/Greenhouse/`
-כל רכיב משתמש בחומר סטנדרטי (meshStandardMaterial) עם props נוחים.
-
----
-
-### 1. GroundTile
-
-```tsx
-import GroundTile from "./components/Greenhouse/GroundTile";
-
-<GroundTile x={0} z={0} tileType="soil" size={1.1} height={0.13} />
+git clone https://github.com/your-user/blueberry-greenhouse-viewer
+cd blueberry-greenhouse-viewer
+npm install
+npm run dev
 ```
 
 ---
 
-### 2. PathTile
+## 🧭 Roadmap
 
-```tsx
-import PathTile from "./components/Greenhouse/PathTile";
-
-// textureUrl - קובץ PNG/JPG של המרצפת (לשים תחת public/textures)
-<PathTile x={0} z={0} textureUrl="/textures/path_tile.png" size={1.1} />
-```
-
----
-
-### 3. PlantPot
-
-```tsx
-import PlantPot from "./components/Greenhouse/PlantPot";
-
-<PlantPot x={0} z={0} potRadius={0.38} potHeight={0.42} />
-```
+- [x] CSV → 3D Layout parser
+- [x] Plant labeling + sensor data mock
+- [ ] CSV upload + export PNG
+- [ ] Filter by variety / moisture / zone
+- [ ] Add irrigation simulation layer
 
 ---
 
-### 4. BlueberryPlant
+## 🙌 Credits
 
-```tsx
-import BlueberryPlant from "./components/Greenhouse/BlueberryPlant";
+Created using 💙 Lovable AI + 🍇 precision farming data
 
-<BlueberryPlant x={0} z={0} size={1.04} />
-```
-
----
-
-### 5. DripTube
-
-```tsx
-import DripTube from "./components/Greenhouse/DripTube";
-
-<DripTube x={0} z={0} type="tube" length={4} />
-<DripTube x={1.2} z={0} type="dripper" showDrop />
-```
-
----
-
-## 🌱 שילוב כל הרכיבים - דוגמה ל־Grid חממה
-
-```tsx
-import { Canvas } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
-import BlueberryGrid from "./components/Greenhouse/BlueberryGrid";
-
-function App() {
-  return (
-    <Canvas camera={{ position: [7, 9, 14], fov: 38 }}>
-      <ambientLight intensity={0.67} />
-      <directionalLight position={[10, 12, 6]} intensity={1.18} castShadow />
-      <BlueberryGrid />
-      <OrbitControls makeDefault target={[0, 0.8, 0]} />
-    </Canvas>
-  );
-}
-```
-
----
-
-## 📂 קבצי רכיבים (דוגמה)
-
-* `GroundTile.tsx` – אריח אדמה/שביל
-* `PathTile.tsx` – מרצפת שביל (עם טקסטורה)
-* `PlantPot.tsx` – עציץ מודולרי
-* `BlueberryPlant.tsx` – שיח אוכמניות
-* `DripTube.tsx` – טפטפת (Tube/Dripper/Cap/Tee)
-* `BlueberryGrid.tsx` – גריד חממה עם שורות צמחים ושבילים (דוגמה מלאה)
-
----
-
-## 🎨 עיצוב
-
-* כל החומרים משתמשים ב־`meshStandardMaterial` עם `attach="material"` ו־`args`.
-* ניתן לשלב עם OrbitControls של drei.
-* לא לשכוח להוסיף את קובץ הטקסטורה של המרצפת (`/public/textures/path_tile.png`).
-
----
-
-## 📢 קרדיט
-
-מפותח ע"י צוות חממה דיגיטלית
-כל הקוד פתוח לשימוש חופשי!
-
----
-
-## 🤖 בהצלחה, ותהנו מהגידול!
-
-```
-
----
-
-רוצה גם דוגמה מלאה לכל קובץ בקוד?  
-או תיעוד אנגלי?  
-או הסבר שימוש "צעד אחר צעד" (דמו רץ)?  
-אשמח לשדרג! 🌱
-```
+> Visualization by [@elihu3tz](https://github.com/elihu3tz)
