@@ -1,48 +1,47 @@
 
-import React from 'react';
-import { Line } from '@react-three/drei';
-import * as THREE from 'three';
+import React from "react";
 
-interface GridOverlayProps {
-  size: number;
-  divisions: number;
-  color?: string;
+export interface GridOverlayProps {
+  size?: number;
+  divisions?: number;
   visible?: boolean;
+  color?: number;
 }
 
-const GridOverlay: React.FC<GridOverlayProps> = ({ 
-  size, 
-  divisions, 
-  color = "#cccccc",
-  visible = true
+const GridOverlay: React.FC<GridOverlayProps> = ({
+  size = 20,
+  divisions = 20,
+  visible = true,
+  color = 0x888888,
 }) => {
   if (!visible) return null;
 
-  const points: THREE.Vector3[] = [];
+  const lines: React.ReactNode[] = [];
   const step = size / divisions;
   const halfSize = size / 2;
 
-  // Horizontal lines
+  // Create grid lines
   for (let i = 0; i <= divisions; i++) {
-    const y = -halfSize + (i * step);
-    points.push(new THREE.Vector3(-halfSize, 0.01, y));
-    points.push(new THREE.Vector3(halfSize, 0.01, y));
+    const position = -halfSize + i * step;
+    
+    // Horizontal lines
+    lines.push(
+      <mesh key={`h-${i}`} position={[0, 0.01, position]}>
+        <boxGeometry args={[size, 0.002, 0.05]} />
+        <meshBasicMaterial attach="material" args={[{ color, transparent: true, opacity: 0.3 }]} />
+      </mesh>
+    );
+    
+    // Vertical lines
+    lines.push(
+      <mesh key={`v-${i}`} position={[position, 0.01, 0]}>
+        <boxGeometry args={[0.05, 0.002, size]} />
+        <meshBasicMaterial attach="material" args={[{ color, transparent: true, opacity: 0.3 }]} />
+      </mesh>
+    );
   }
 
-  // Vertical lines
-  for (let i = 0; i <= divisions; i++) {
-    const x = -halfSize + (i * step);
-    points.push(new THREE.Vector3(x, 0.01, -halfSize));
-    points.push(new THREE.Vector3(x, 0.01, halfSize));
-  }
-
-  return (
-    <Line
-      points={points}
-      color={color}
-      lineWidth={1}
-    />
-  );
+  return <group>{lines}</group>;
 };
 
 export default GridOverlay;

@@ -1,40 +1,42 @@
 
-import React from 'react';
-import { Cylinder } from '@react-three/drei';
+import React from "react";
 
-interface DripTubeProps {
-  startPosition: [number, number, number];
-  endPosition: [number, number, number];
-  radius?: number;
-  color?: string;
+export interface DripTubeProps {
+  x: number;
+  z: number;
+  type?: "dripper" | "line";
+  showDrop?: boolean;
 }
 
-const DripTube: React.FC<DripTubeProps> = ({ 
-  startPosition, 
-  endPosition, 
-  radius = 0.02,
-  color = "#333333"
-}) => {
-  const length = Math.sqrt(
-    Math.pow(endPosition[0] - startPosition[0], 2) +
-    Math.pow(endPosition[1] - startPosition[1], 2) +
-    Math.pow(endPosition[2] - startPosition[2], 2)
-  );
-
-  const midPoint: [number, number, number] = [
-    (startPosition[0] + endPosition[0]) / 2,
-    (startPosition[1] + endPosition[1]) / 2,
-    (startPosition[2] + endPosition[2]) / 2,
-  ];
-
-  return (
-    <Cylinder 
-      args={[radius, radius, length]} 
-      position={midPoint}
-    >
-      <meshStandardMaterial color={color} />
-    </Cylinder>
-  );
-};
+const DripTube: React.FC<DripTubeProps> = ({
+  x,
+  z,
+  type = "dripper",
+  showDrop = false,
+}) => (
+  <group position={[x, 0.75, z]}>
+    {/* Main drip line */}
+    <mesh rotation={[0, 0, Math.PI / 2]}>
+      <cylinderGeometry args={[0.015, 0.015, 1.13, 8]} />
+      <meshStandardMaterial attach="material" args={[{ color: 0x333333, metalness: 0.6, roughness: 0.3 }]} />
+    </mesh>
+    
+    {/* Dripper head */}
+    {type === "dripper" && (
+      <mesh position={[0, -0.1, 0]}>
+        <sphereGeometry args={[0.03, 8, 6]} />
+        <meshStandardMaterial attach="material" args={[{ color: 0x222222, metalness: 0.7, roughness: 0.2 }]} />
+      </mesh>
+    )}
+    
+    {/* Water drop */}
+    {showDrop && (
+      <mesh position={[0, -0.15, 0]}>
+        <sphereGeometry args={[0.02, 8, 6]} />
+        <meshStandardMaterial attach="material" args={[{ color: 0x4a90e2, transparent: true, opacity: 0.8 }]} />
+      </mesh>
+    )}
+  </group>
+);
 
 export default DripTube;
